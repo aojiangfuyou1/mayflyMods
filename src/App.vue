@@ -730,7 +730,7 @@ async function chooseNexusGame(gameId: string) {
 
   await chooseGame(game.id);
   library.setNexusPreset(game.presetId);
-  
+
   // 自动触发搜索并重置过滤条件
   library.nexusSearch = "";
   library.nexusCategory = "";
@@ -776,7 +776,7 @@ function formatFiles(mod: LocalMod) {
 async function changeModType(mod: LocalMod, typeId: string) {
   if (mod.modTypeId === typeId) return;
   if (library.busy) return;
-  
+
   const type = library.activeAdapter?.modTypes.find((item) => item.id === typeId);
   try {
     if (mod.installed) {
@@ -1170,7 +1170,7 @@ async function applyBatchEdit() {
 async function handleCreateProfileFromBatch() {
   const name = newProfileName.value.trim();
   if (!name) return;
-  
+
   const count = library.selectedMods.length;
   const profile = await library.createModProfile(name);
   if (profile) {
@@ -1946,7 +1946,7 @@ async function resumeDownloadBatch() {
               @change="library.updateGame(library.activeGame.id, { launchArgs: ($event.target as HTMLInputElement).value })"
             />
           </label>
-          
+
           <div v-if="library.settings.debugMode" class="typeStrip">
             <span v-for="type in library.activeAdapter?.modTypes ?? []" :key="type.id">
               {{ type.name }}
@@ -1956,7 +1956,7 @@ async function resumeDownloadBatch() {
         <div class="steam-modal-footer">
           <button class="primary" @click="showGameSettingsModal = false">完成</button>
         </div>
-    </div>
+      </div>
     </div>
 
     <div v-if="showCustomRulesModal && library.activeGame" class="steam-modal-overlay" @click.self="showCustomRulesModal = false">
@@ -2305,7 +2305,7 @@ async function resumeDownloadBatch() {
                   <h3>添加游戏</h3>
                   <button class="close-btn" @click="showAddGameModal = false"><X :size="20" /></button>
                 </div>
-                
+
                 <div class="steam-modal-body" style="overflow-y: auto;">
                   <div v-if="!showCustomGameForm" class="presetPicker" style="border: none; padding: 0;">
                     <div class="steamSearchBox" style="margin-bottom: 12px; min-width: 0;">
@@ -2396,7 +2396,7 @@ async function resumeDownloadBatch() {
               <div class="heroBg" :style="gameCoverUrls[library.activeGame.id] ? { backgroundImage: `url('${gameCoverUrls[library.activeGame.id]}')` } : {}"></div>
               <div class="heroGradientBottom"></div>
               <div class="heroGradientLeft"></div>
-              
+
               <div v-if="library.busy || library.updateBatchProgress.visible || library.updateCheckResult.visible" class="heroUpdateProgress" style="position: fixed; top: 76px; right: 32px; display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(12px); padding: 14px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.6); z-index: 9999; transition: all 0.3s ease;">
                 <LoaderCircle v-if="library.busy || library.updateBatchProgress.visible" :size="20" class="spin" style="color: #1a9fff;" />
                 <CheckCircle2 v-else :size="20" style="color: #4cd964;" />
@@ -2440,7 +2440,7 @@ async function resumeDownloadBatch() {
               <PackagePlus :size="24" />
               松开导入到当前游戏
             </div>
-            
+
             <div class="managerContent">
               <section v-if="library.activeGame" class="packageToolsProgress">
                 <div v-if="library.packageProgress.visible" class="packageProgress">
@@ -2517,7 +2517,7 @@ async function resumeDownloadBatch() {
                     <X :size="16" />
                   </button>
                   <div style="width: 1px; height: 16px; background: #3d4450; margin: 0 4px;"></div>
-                  
+
                   <div class="steamSelect" @click.stop v-if="!library.selectedProfileId">
                     <button @click="toggleDropdown('batch-add-to-profile')" title="添加选中的 Mod 到某方案" style="height: 30px; padding: 0 8px; font-size: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 3px; cursor: pointer; display: flex; align-items: center; color: #dcdedf;">
                       <BookmarkPlus :size="14" style="margin-right: 4px;" />
@@ -2597,7 +2597,7 @@ async function resumeDownloadBatch() {
                     <Trash2 :size="14" /> 删除
                   </button>
                 </div>
-                
+
                 <div v-else class="filterRow">
                   <div class="steamSelect" @click.stop>
                     <button @click="toggleDropdown('mod-profile-filter')" :style="{ color: library.selectedProfileId ? '#3c82f6' : '#dcdedf' }" style="display: flex; align-items: center;">
@@ -2800,7 +2800,7 @@ async function resumeDownloadBatch() {
                       {{ tag }}
                     </span>
                   </div>
-                  
+
                   <div class="modVersionCell" style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; overflow: hidden; min-width: 0;">
                     <span class="steamModVersion" style="white-space: nowrap; flex: none;">{{ mod.version || "1.0.0" }}</span>
                     <button
@@ -2923,7 +2923,7 @@ async function resumeDownloadBatch() {
 
                 <div class="modCardBody" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; flex: 1;">
                   <h3 :title="mod.name" style="margin: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 14px;">{{ mod.name }}</h3>
-                  
+
                   <div class="modCardMeta" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; align-items: center;">
                     <span style="background: rgba(255,255,255,0.06); color: #a1aab5; font-size: 11px; padding: 2px 6px; border-radius: 4px;">{{ mod.version || "1.0.0" }}</span>
                     <span style="background: rgba(255,255,255,0.06); color: #a1aab5; font-size: 11px; padding: 2px 6px; border-radius: 4px;">{{ modTypeLabel(mod) }}</span>
@@ -3004,7 +3004,7 @@ async function resumeDownloadBatch() {
 
       <section v-else-if="activeTab === 'nexus'" class="page" style="padding: 0; height: 100%;">
         <div class="workspaceGrid">
-          
+
           <!-- Left Sidebar: Nexus Game List -->
           <section class="panel gamePanel">
             <div class="panelHeader">
@@ -3050,7 +3050,7 @@ async function resumeDownloadBatch() {
                     <img v-else-if="library.selectedNexusMod.cover" :src="library.selectedNexusMod.cover" alt="" class="heroMainImage" />
                     <div v-else class="noCover"><Archive :size="64" /></div>
                   </div>
-                  
+
                   <div class="heroThumbnails" v-if="library.selectedNexusMod.images.length > 1">
                     <button v-for="(img, idx) in library.selectedNexusMod.images" :key="img.id" class="heroThumb" :class="{ active: selectedNexusImageIndex === idx }" @click="selectedNexusImageIndex = idx">
                       <img :src="img.thumbnailUrl || img.imageUrl" />
@@ -3147,7 +3147,7 @@ async function resumeDownloadBatch() {
                       <Search :size="14" />
                     </button>
                   </div>
-                  
+
                   <div class="steamDropdown">
                     <select v-model="library.nexusCategory" @change="searchNexusMods">
                       <option value="">全部分类</option>
@@ -3239,7 +3239,7 @@ async function resumeDownloadBatch() {
               <h2>下载队列 <span>({{ library.activeDownloads.length }})</span></h2>
               <small>{{ library.settings.downloadEngine === 'aria2' ? '当前引擎：aria2' : '当前引擎：内置下载' }}</small>
             </div>
-            
+
             <div class="steamCustomDownloadRow">
               <button class="secondary downloadSettingsButton" title="下载设置" @click="showDownloadSettingsModal = true">
                 <Settings :size="15" />
@@ -3294,7 +3294,7 @@ async function resumeDownloadBatch() {
             <div v-if="library.activeDownloads.length === 0" class="empty">
               当前没有任何下载任务。
             </div>
-            
+
             <article
               v-for="task in library.activeDownloads"
               :key="task.id"
@@ -3312,7 +3312,7 @@ async function resumeDownloadBatch() {
                 <HardDrive :size="28" v-if="task.source === 'Custom'" class="taskIcon" />
                 <Archive :size="28" v-else class="taskIcon" />
               </div>
-              
+
               <div class="taskMain">
                 <div class="taskTitleRow">
                   <h3 :title="task.modName || task.fileName">{{ task.modName || task.fileName }}</h3>
@@ -3320,14 +3320,14 @@ async function resumeDownloadBatch() {
                     {{ downloadStatusText(task.status) }}
                   </span>
                 </div>
-                
+
                 <p class="taskFileName" :title="task.fileName">{{ task.fileName }}</p>
                 <p v-if="task.error" class="taskError">{{ task.error }}</p>
 
                 <div class="taskMetaRow">
                   <span class="metaItem"><Gamepad2 :size="12" /> {{ task.gameName || '未知游戏' }}</span>
                   <span class="metaItem"><ListTree :size="12" /> {{ task.source === 'NexusMods' ? 'NexusMods' : '自定义链接' }}</span>
-                  
+
                   <span class="metaItem progressText" v-if="task.totalBytes > 0">
                     <span v-if="task.status === 'downloading' && task.speed">{{ formatBytes(task.speed) }}/s • </span>{{ formatBytes(task.receivedBytes) }} / {{ formatBytes(task.totalBytes) }}
                   </span>
@@ -3335,12 +3335,12 @@ async function resumeDownloadBatch() {
                     <span v-if="task.status === 'downloading' && task.speed">{{ formatBytes(task.speed) }}/s • </span>{{ formatBytes(task.receivedBytes) }} 已下载
                   </span>
                 </div>
-                
+
                 <div class="taskProgressBar" v-if="['downloading', 'paused'].includes(task.status)">
                   <div class="progressFill" :style="{ width: task.totalBytes > 0 ? `${Math.min(100, Math.round((task.receivedBytes / task.totalBytes) * 100))}%` : '100%' }" :class="{ indeterminate: task.totalBytes === 0 }"></div>
                 </div>
               </div>
-              
+
               <div class="taskActionsRight">
                 <button v-if="task.status === 'downloading'" class="secondary" title="暂停下载" @click="library.pauseDownloadTask(task.id)">
                   <Pause :size="16" />
@@ -3373,7 +3373,7 @@ async function resumeDownloadBatch() {
         <div class="steamDownloadsWrapper">
           <div class="steamDownloadsHeader">
             <h2>运行日志</h2>
-            
+
             <div class="steamCustomDownloadRow">
               <button class="secondary" :disabled="library.logs.length === 0" @click="library.clearLogs">
                 <Trash2 :size="14" /> 清空日志
@@ -3410,13 +3410,13 @@ async function resumeDownloadBatch() {
           <div class="steamDownloadsHeader" style="justify-content: center;">
             <h2>系统设置</h2>
           </div>
-          
+
           <div class="steamDownloadsList" style="align-items: center;">
             <div class="steamSettingsContainer">
-              
+
               <div class="steamSettingsBlock">
                 <h3>存储与数据</h3>
-                
+
                 <div class="steamSettingRow">
                   <div class="settingInfo">
                     <label>Mod 存储路径</label>
@@ -3445,7 +3445,7 @@ async function resumeDownloadBatch() {
 
               <div class="steamSettingsBlock">
                 <h3>应用偏好</h3>
-                
+
 
 
                 <div class="steamSettingRow">
@@ -3460,10 +3460,10 @@ async function resumeDownloadBatch() {
                   </div>
                 </div>
               </div>
-              
+
               <div class="steamSettingsBlock">
                 <h3>高级选项</h3>
-                
+
                 <div class="steamSettingRow">
                   <div class="settingInfo">
                     <label>使用软链安装文件</label>
@@ -3488,7 +3488,7 @@ async function resumeDownloadBatch() {
                     </label>
                   </div>
                 </div>
-                
+
                 <div class="steamSettingRow">
                   <div class="settingInfo">
                     <label>下载完成后自动导入</label>
@@ -3744,7 +3744,7 @@ async function resumeDownloadBatch() {
                   </div>
                 </div>
               </div>
-              
+
             </div>
           </div>
         </div>

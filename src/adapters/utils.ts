@@ -24,9 +24,7 @@ export function hasExtension(files: string[], ext: string) {
 }
 
 export function hasPathPart(files: string[], part: string) {
-  return files.some((file) =>
-    pathParts(file).some((item) => item.toLowerCase() === part.toLowerCase())
-  );
+  return files.some((file) => pathParts(file).some((item) => item.toLowerCase() === part.toLowerCase()));
 }
 
 export function manualRule(id = "manual", name = "未知"): ModTypeRule {
@@ -201,15 +199,22 @@ export function createCatalogAdapter(preset: GamePreset): GameAdapter {
       const dataRule = modTypes.find((rule) => rule.name.toLowerCase() === "data");
       const pluginRule = modTypes.find((rule) => rule.name.toLowerCase().includes("plugin"));
       const modsRule = modTypes.find((rule) => rule.name.toLowerCase().includes("mods"));
-      const extRule = modTypes.find((rule) =>
-        ["scs", "esp", "esm", "psarc", "dat", "fdata", "pack", "tmod"].includes(rule.name.toLowerCase()) &&
-        hasExtension(files, rule.name.toLowerCase())
+      const extRule = modTypes.find(
+        (rule) =>
+          ["scs", "esp", "esm", "psarc", "dat", "fdata", "pack", "tmod"].includes(rule.name.toLowerCase()) &&
+          hasExtension(files, rule.name.toLowerCase())
       );
 
       if (pakRule && hasExtension(files, "pak")) return pakRule.id;
       if (bepinexRule && hasFile(files, "winhttp.dll")) return bepinexRule.id;
       if (reframeworkRule && hasFile(files, "dinput8.dll")) return reframeworkRule.id;
-      if (dataRule && (hasPathPart(files, "Data") || hasPathPart(files, "data") || hasExtension(files, "esp") || hasExtension(files, "esm"))) {
+      if (
+        dataRule &&
+        (hasPathPart(files, "Data") ||
+          hasPathPart(files, "data") ||
+          hasExtension(files, "esp") ||
+          hasExtension(files, "esm"))
+      ) {
         return dataRule.id;
       }
       if (extRule) return extRule.id;

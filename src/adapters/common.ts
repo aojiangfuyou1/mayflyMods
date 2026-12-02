@@ -25,8 +25,6 @@ export const commonAdapter: GameAdapter = {
     }
   ],
   checkModType(files) {
-    return files.some((file) => file.toLowerCase().replace(/\\/g, "/").includes("/mods/"))
-      ? "mods"
-      : "root";
+    return files.some((file) => file.toLowerCase().replace(/\\/g, "/").includes("/mods/")) ? "mods" : "root";
   }
 };

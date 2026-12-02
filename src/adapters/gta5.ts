@@ -18,7 +18,8 @@ export function createGta5Adapter(presetId: string, name: string): GameAdapter {
       name: "gameconfig",
       install: {
         kind: "manual",
-        reason: "gameconfig.xml 需要写入 update.rpf 内部路径 common/data/gameconfig.xml，请使用 OpenIV 或后续 RPF 工具链处理。"
+        reason:
+          "gameconfig.xml 需要写入 update.rpf 内部路径 common/data/gameconfig.xml，请使用 OpenIV 或后续 RPF 工具链处理。"
       }
     },
     {
@@ -71,7 +72,8 @@ export function createGta5Adapter(presetId: string, name: string): GameAdapter {
       name: "ydd",
       install: {
         kind: "manual",
-        reason: "ydd/ytd 人物文件需要写入 GTA5 的 RPF 容器并维护 pedmodelinfo.meta，请使用 OpenIV 或后续 RPF 工具链处理。"
+        reason:
+          "ydd/ytd 人物文件需要写入 GTA5 的 RPF 容器并维护 pedmodelinfo.meta，请使用 OpenIV 或后续 RPF 工具链处理。"
       }
     },
     {

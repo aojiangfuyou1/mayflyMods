@@ -26,7 +26,13 @@ function manual(id = "99", name = "未知", reason = "该类型暂未实现自�
   return { id, name, install: { kind: "manual", reason } };
 }
 
-function general(id: string, name: string, installPath = "", keepPath = true, targetScope?: InstallTargetScope): ModTypeRule {
+function general(
+  id: string,
+  name: string,
+  installPath = "",
+  keepPath = true,
+  targetScope?: InstallTargetScope
+): ModTypeRule {
   return { id, name, install: withScope({ kind: "general", installPath, keepPath }, targetScope) };
 }
 
@@ -45,19 +51,52 @@ function folderRoot(id: string, name: string, installPath: string, targetScope?:
   return { id, name, install: withScope({ kind: "folderRoot", installPath }, targetScope) };
 }
 
-function folderParent(id: string, name: string, installPath: string, folderName: string | string[], targetScope?: InstallTargetScope): ModTypeRule {
+function folderParent(
+  id: string,
+  name: string,
+  installPath: string,
+  folderName: string | string[],
+  targetScope?: InstallTargetScope
+): ModTypeRule {
   return { id, name, install: withScope({ kind: "folderParent", installPath, folderName }, targetScope) };
 }
 
-function file(id: string, name: string, installPath: string, fileName: string, isExtname = false, commonParent = false, targetScope?: InstallTargetScope): ModTypeRule {
-  return { id, name, install: withScope({ kind: "file", installPath, fileName, isExtname, commonParent }, targetScope) };
+function file(
+  id: string,
+  name: string,
+  installPath: string,
+  fileName: string,
+  isExtname = false,
+  commonParent = false,
+  targetScope?: InstallTargetScope
+): ModTypeRule {
+  return {
+    id,
+    name,
+    install: withScope({ kind: "file", installPath, fileName, isExtname, commonParent }, targetScope)
+  };
 }
 
-function sibling(id: string, name: string, installPath: string, fileName: string, isExtname = false, targetScope?: InstallTargetScope, pass?: string[]): ModTypeRule {
+function sibling(
+  id: string,
+  name: string,
+  installPath: string,
+  fileName: string,
+  isExtname = false,
+  targetScope?: InstallTargetScope,
+  pass?: string[]
+): ModTypeRule {
   return { id, name, install: withScope({ kind: "fileSibling", installPath, fileName, isExtname, pass }, targetScope) };
 }
 
-function fileOnly(id: string, name: string, installPath: string, fileName: string, isExtname = true, targetScope?: InstallTargetScope): ModTypeRule {
+function fileOnly(
+  id: string,
+  name: string,
+  installPath: string,
+  fileName: string,
+  isExtname = true,
+  targetScope?: InstallTargetScope
+): ModTypeRule {
   return { id, name, install: withScope({ kind: "fileOnly", installPath, fileName, isExtname }, targetScope) };
 }
 
@@ -253,11 +292,7 @@ export const catalogRuleDefinitions: Record<string, CatalogRuleDefinition> = {
   },
   "genshin-impact": {
     name: "Genshin Impact",
-    modTypes: [
-      file("1", "mods", "Mods", "ini", true, true),
-      sibling("2", "GIMI", "", "d3d11.dll"),
-      manual()
-    ],
+    modTypes: [file("1", "mods", "Mods", "ini", true, true), sibling("2", "GIMI", "", "d3d11.dll"), manual()],
     detect: [
       { typeId: "2", kind: "fileName", value: "d3d11.dll" },
       { typeId: "1", kind: "extension", value: "ini" }
@@ -270,7 +305,11 @@ export const catalogRuleDefinitions: Record<string, CatalogRuleDefinition> = {
   },
   grimdawn: {
     name: "Grim Dawn",
-    modTypes: [folderParent("1", "mods", "mods", ["resources", "database", "localization"]), general("2", "游戏根目录", "", false), manual()],
+    modTypes: [
+      folderParent("1", "mods", "mods", ["resources", "database", "localization"]),
+      general("2", "游戏根目录", "", false),
+      manual()
+    ],
     detect: [
       { typeId: "1", kind: "pathPart", value: "resources" },
       { typeId: "1", kind: "pathPart", value: "database" },
@@ -387,7 +426,12 @@ export const catalogRuleDefinitions: Record<string, CatalogRuleDefinition> = {
   },
   nioh2: {
     name: "Nioh 2",
-    modTypes: [general("1", "Mod Enabler", "", true), folderRoot("2", "mods", "mods"), general("3", "游戏根目录", "", true), manual()],
+    modTypes: [
+      general("1", "Mod Enabler", "", true),
+      folderRoot("2", "mods", "mods"),
+      general("3", "游戏根目录", "", true),
+      manual()
+    ],
     detect: [
       { typeId: "1", kind: "fileName", value: "d3dcompiler_46.dll" },
       { typeId: "2", kind: "extension", value: "ini" },
@@ -525,17 +569,27 @@ export const catalogRuleDefinitions: Record<string, CatalogRuleDefinition> = {
   },
   sottr: {
     name: "Shadow of the Tomb Raider",
-    modTypes: [sibling("1", "forger2", "ForgerPatches", "forger2", true), general("2", "游戏根目录", "", true), manual()],
+    modTypes: [
+      sibling("1", "forger2", "ForgerPatches", "forger2", true),
+      general("2", "游戏根目录", "", true),
+      manual()
+    ],
     detect: [{ typeId: "1", kind: "extension", value: "forger2" }]
   },
   civilizationvi: {
     name: "Sid Meier's Civilization VI",
-    modTypes: [file("1", "mods", "My Games/Sid Meier's Civilization VI/Mods", "modinfo", true, false, documents), manual()],
+    modTypes: [
+      file("1", "mods", "My Games/Sid Meier's Civilization VI/Mods", "modinfo", true, false, documents),
+      manual()
+    ],
     detect: [{ typeId: "1", kind: "extension", value: "modinfo" }]
   },
   civilizationvii: {
     name: "Sid Meier's Civilization VII",
-    modTypes: [file("1", "mods", "Local/Firaxis Games/Sid Meier's Civilization VII/Mods", "modinfo", true, false, appData), manual()],
+    modTypes: [
+      file("1", "mods", "Local/Firaxis Games/Sid Meier's Civilization VII/Mods", "modinfo", true, false, appData),
+      manual()
+    ],
     detect: [{ typeId: "1", kind: "extension", value: "modinfo" }]
   },
   starfield: {
@@ -551,7 +605,8 @@ export const catalogRuleDefinitions: Record<string, CatalogRuleDefinition> = {
           documentsGameFolder: "Starfield",
           iniFileName: "Starfield.ini",
           localAppDataGameFolder: "Starfield",
-          pluginsHeader: "# This file is used by Starfield to keep track of your downloaded content. (You HAVE to keep a # on the first line here)",
+          pluginsHeader:
+            "# This file is used by Starfield to keep track of your downloaded content. (You HAVE to keep a # on the first line here)",
           updateGeneralTestFiles: true
         }
       },
@@ -567,7 +622,8 @@ export const catalogRuleDefinitions: Record<string, CatalogRuleDefinition> = {
           documentsGameFolder: "Starfield",
           iniFileName: "Starfield.ini",
           localAppDataGameFolder: "Starfield",
-          pluginsHeader: "# This file is used by Starfield to keep track of your downloaded content. (You HAVE to keep a # on the first line here)",
+          pluginsHeader:
+            "# This file is used by Starfield to keep track of your downloaded content. (You HAVE to keep a # on the first line here)",
           updateGeneralTestFiles: true
         }
       },
@@ -651,7 +707,11 @@ export const catalogRuleDefinitions: Record<string, CatalogRuleDefinition> = {
   },
   titanfall2: {
     name: "Titanfall 2",
-    modTypes: [file("1", "mods", "R2Northstar/mods", "mod.json"), sibling("2", "Northstar", "", "NorthstarLauncher.exe"), manual()],
+    modTypes: [
+      file("1", "mods", "R2Northstar/mods", "mod.json"),
+      sibling("2", "Northstar", "", "NorthstarLauncher.exe"),
+      manual()
+    ],
     detect: [
       { typeId: "2", kind: "fileName", value: "NorthstarLauncher.exe" },
       { typeId: "1", kind: "fileName", value: "mod.json" }

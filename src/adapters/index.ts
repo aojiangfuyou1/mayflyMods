@@ -67,9 +67,7 @@ const engineAdapterMap = new Map(
     })
     .filter((entry): entry is [string, GameAdapter] => Boolean(entry))
 );
-const catalogAdapterMap = new Map(
-  gamePresets.map((preset) => [preset.id, createCatalogAdapter(preset)])
-);
+const catalogAdapterMap = new Map(gamePresets.map((preset) => [preset.id, createCatalogAdapter(preset)]));
 const ruleAdapterMap = new Map(
   Object.entries(catalogRuleDefinitions).map(([presetId, definition]) => [
     presetId,
@@ -78,11 +76,13 @@ const ruleAdapterMap = new Map(
 );
 
 export function getGameAdapter(presetId: string): GameAdapter {
-  return explicitAdapterMap.get(presetId) ??
+  return (
+    explicitAdapterMap.get(presetId) ??
     engineAdapterMap.get(presetId) ??
     ruleAdapterMap.get(presetId) ??
     catalogAdapterMap.get(presetId) ??
-    commonAdapter;
+    commonAdapter
+  );
 }
 
 export function getModType(adapter: GameAdapter, typeId: string) {
